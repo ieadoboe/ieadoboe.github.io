@@ -9,7 +9,7 @@
 /* nav */
 .d-nav{position:fixed;top:12px;left:50%;z-index:50;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(51,51,51,.9);backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.18);transform:translate(-50%,-80px);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .d-nav.show{transform:translate(-50%,0);opacity:1}
-.d-nav a{color:#fff;font-size:13px;padding:8px 12px;border-radius:999px;display:flex;align-items:center;transition:background .2s}
+.d-nav a{color:#fff;font-size:13px;padding:8px 12px;white-space:nowrap;border-radius:999px;display:flex;align-items:center;transition:background .2s}
 .d-nav a:hover{background:rgba(255,255,255,.1)}
 .d-nav a.on{background:#fff;color:var(--ink);padding:8px 16px}
 
@@ -265,3 +265,12 @@
 .fun .d-nav a.on{background:var(--sun)}
 @media (max-width:600px){.f-intro h1{font-size:38px}.fun .d-head h2{font-size:40px}}
 .f-cover.ink{color:#3A2A00}.f-cover.ink .f-tag{background:rgba(0,0,0,.08)}
+.f-glass{display:flex;justify-content:center;padding:8px 0 10px}
+.f-glass .glass-icon-label{font-weight:700;font-size:13px;color:var(--ink)}
+.f-glass .glass-icon.sel .glass-icon-label{color:var(--blue)}
+.f-skill{display:flex;gap:16px;align-items:flex-start;margin-top:28px;padding:22px 24px;border-radius:26px;background:color-mix(in srgb,var(--c) 12%,#fff);border:2px solid color-mix(in srgb,var(--c) 35%,#fff);animation:f-pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes f-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.f-skill-ico{flex:none;width:42px;height:42px;border-radius:14px;background:var(--c);color:#fff;display:grid;place-items:center}
+.f-skill strong{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.f-skill p{font-size:14px;line-height:1.45;color:var(--mute);margin-top:6px!important;font-weight:500}
+@media (max-width:420px){.d-nav a{padding:8px 9px}.d-nav a.on{padding:8px 12px}}
