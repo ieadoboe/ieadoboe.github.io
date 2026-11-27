@@ -350,3 +350,18 @@
   pointer-events: none;
   -webkit-user-drag: none;
 }
+
+/* focus viewer (focusFit) */
+.folder-focus-ui{position:fixed;inset:0;z-index:190;pointer-events:none;font-family:inherit}
+.folder-focus-backdrop{position:fixed;inset:0;z-index:150;background:rgba(12,12,20,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:auto;animation:folder-fade .3s ease both}
+@keyframes folder-fade{from{opacity:0}to{opacity:1}}
+.folder-focus-arrow,.folder-focus-close{position:fixed;z-index:260;pointer-events:auto;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-family:inherit;font-size:22px;font-weight:700;line-height:1;transition:transform .2s,opacity .2s}
+.folder-focus-arrow{top:50%;width:60px;height:60px;margin-top:-30px;background:#fff;color:#14141F;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.folder-focus-arrow:hover:not(:disabled){transform:scale(1.08)}
+.folder-focus-arrow:disabled{opacity:.25;cursor:default}
+.folder-focus-arrow.prev{left:clamp(12px,4vw,56px)}
+.folder-focus-arrow.next{right:clamp(12px,4vw,56px)}
+.folder-focus-close{top:20px;right:20px;width:44px;height:44px;font-size:16px;background:rgba(255,255,255,.16);color:#fff}
+.folder-focus-count{position:fixed;z-index:260;left:50%;bottom:22px;transform:translateX(-50%);color:#fff;font-family:inherit;font-size:13px;font-weight:700;line-height:1;background:rgba(255,255,255,.14);padding:8px 14px;border-radius:99px}
+@media (max-width:700px){.folder-focus-arrow{top:auto;bottom:14px;margin-top:0;width:48px;height:48px}.folder-focus-arrow.prev{left:calc(50% - 120px)}.folder-focus-arrow.next{right:calc(50% - 120px)}}
+.folder-focus-arrow{background:#fff!important;color:#14141F!important}.folder-focus-close{background:rgba(255,255,255,.16)!important;color:#fff!important}

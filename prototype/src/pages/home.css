@@ -306,3 +306,6 @@
 @media (max-width:600px){.f-flow .flowing-menu__end{display:none}.f-flow .flowing-menu__label-text{font-size:19px!important;white-space:nowrap}.f-flow .flowing-menu__part-text{font-size:20px!important}}
 @media (min-width:700px){.f-work{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:64px;align-items:start}}
 @media (min-width:700px){.f-folder:last-child:nth-child(odd){grid-column:1/-1}}
+.f-folder .folder-doc-title{color:#14141F!important;font-weight:800;letter-spacing:-.03em;overflow:visible;white-space:normal}
+.f-folder .folder-doc-text{color:#6B6B80!important;font-weight:500}
+.f-folder .folder-doc-block{background:linear-gradient(150deg,color-mix(in srgb,var(--folder-base) 55%,#fff),var(--folder-base))!important;opacity:.85}

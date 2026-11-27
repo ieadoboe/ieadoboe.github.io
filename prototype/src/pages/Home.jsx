@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   SmartPhone01Icon, PaintBoardIcon, SourceCodeIcon, AiBrain01Icon, ChartLineData01Icon, TestTube01Icon,
@@ -7,7 +7,6 @@ import {
 } from '@hugeicons/core-free-icons';
 import Grainient from '../rb/Grainient.jsx';
 import BizCard from '../components/BizCard.jsx';
-import ProjectGallery from '../components/ProjectGallery.jsx';
 import Folder from '../rb/Folder.jsx';
 import FlowingMenu from '../rb/FlowingMenu.jsx';
 import { ph } from '../data.js';
@@ -130,15 +129,12 @@ export default function Home() {
   const [q, setQ] = useState(0);
   const [sent, setSent] = useState(false);
   const fsize = useFolderSize();
-  const [gal, setGal] = useState(null);
-  const closeGal = useCallback(() => setGal(null), []);
   useEffect(() => { const t = setInterval(() => setQ(v => (v + 1) % quotes.length), 6000); return () => clearInterval(t); }, []);
   const years = [...new Set(edu.map(e => e[2]))].sort().reverse();
 
   return (
     <div className="d-page fun">
       <Nav />
-      {gal !== null && (() => { const [tag, title, , , color, href, docs] = work[gal]; return <ProjectGallery project={{ tag, title, color, href, docs }} onClose={closeGal} />; })()}
 
       <section className="f-hero">
         <div className="f-card"><BizCard /></div>
@@ -161,14 +157,13 @@ export default function Home() {
           {work.map(([tag, t, d, yr, color, href, docs], wi) => (
             <div key={t} className="f-folder">
               <Folder
-                items={docs.map(([title, description]) => ({ title, description }))}
+                items={[['Overview', '[What it is and who it’s for]'], ...docs, ['Outcome', '[What shipped and what changed]']].map(([title, description]) => ({ title, description }))}
                 color={color}
                 theme="light"
                 size={fsize}
                 label={yr}
                 tabPosition="right"
-                open={false}
-                onOpenChange={v => v && setGal(wi)}
+                focusFit
                 cover={
                   <div className={`f-cover${color === "#FFC93C" ? " ink" : ""}`}>
                     <span className="f-tag">{tag}</span>

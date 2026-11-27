@@ -1,5 +1,6 @@
 'use client';
 
+import { createPortal } from 'react-dom';
 import { Children, isValidElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './Folder.css';
 
@@ -32,7 +33,7 @@ const SPREAD_DROP = [0.03, -0.04, 0.05, -0.02, 0.04, -0.05];
 const DROP_TURN = [-6, 4, -3, 7, -5, 3];
 const BOOK_ANGLES = { open: -180, receive: -24, peek: -13, rest: 0 };
 const FLAP_ANGLES = { open: -64, receive: -30, peek: -15, rest: 0 };
-const LAYERS = { out: 50, drag: 80, focus: 90 };
+const LAYERS = { out: 50, drag: 80, near: 86, focus: 90 };
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -789,6 +790,7 @@ const Folder = ({
   className = '',
   style,
   cover,
+  focusFit = false,
   children
 }) => {
   const rootRef = useRef(null);
@@ -806,6 +808,7 @@ const Folder = ({
   const [labelWidth, setLabelWidth] = useState(0);
   const [outside, setOutside] = useState([]);
   const [gpu, setGpu] = useState(false);
+  const [focused, setFocused] = useState(-1);
   const isControlled = open !== undefined;
   const isOpen = isControlled ? Boolean(open) : internalOpen;
   const book = mode === 'book';
@@ -848,6 +851,15 @@ const Folder = ({
     [isControlled, isOpen, onOpenChange]
   );
 
+  useEffect(() => {
+    if (!focusFit || focused < 0) return undefined;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const re = () => engineRef.current?.wake();
+    window.addEventListener('resize', re);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('resize', re); };
+  }, [focusFit, focused]);
+
   const setOpenRef = useRef(setOpen);
   setOpenRef.current = setOpen;
 
@@ -868,6 +880,8 @@ const Folder = ({
     zoomOnClick,
     closeOnOutsideClick,
     onItemClick,
+    focusFit,
+    setFocused,
     onItemDrop,
     tilt: clamp(tilt, 0, 1.5),
     bounce: clamp(bounce, 0, 1),
@@ -1117,7 +1131,7 @@ const Folder = ({
       ranks.forEach((index, rank) => {
         state.items[index].rank = rank;
       });
-      if (state.focus >= 0 && phase !== 'open' && state.items[state.focus]?.place === 'inside') state.focus = -1;
+      if (state.focus >= 0 && phase !== 'open' && state.items[state.focus]?.place === 'inside') { state.focus = -1; settingsRef.current.setFocused(-1); }
 
       const intro = state.intro;
       if (!state.ready) intro.opening = s.open;
@@ -1205,8 +1219,17 @@ const Folder = ({
       const hovering = !drag && hover >= 0 && state.items[hover] ? state.items[hover] : null;
       const lead =
         hovering && hovering.place === 'inside' && phase === 'open' ? place(hovering.rank, inside, 'open', s) : null;
-      const focusScale = clamp(((geometry.tabH + geometry.h) * 1.18) / geometry.docH, 1.2, 2.2);
-      const focusY = geometry.book ? geometry.tabH + geometry.h / 2 : geometry.tabH + geometry.h * 0.36;
+      let focusScale = clamp(((geometry.tabH + geometry.h) * 1.18) / geometry.docH, 1.2, 2.2);
+      let focusY = geometry.book ? geometry.tabH + geometry.h / 2 : geometry.tabH + geometry.h * 0.36;
+      let focusX = geometry.w / 2;
+      if (s.focusFit && state.focus >= 0) {
+        const box = root.getBoundingClientRect();
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        focusScale = Math.min(Math.min(vh * 0.74, 760) / geometry.docH, (vw * (vw < 700 ? 0.84 : 0.5)) / geometry.docW);
+        focusX = vw / 2 - box.left;
+        focusY = vh / 2 + 10 - box.top;
+      }
 
       state.items.forEach((item, index) => {
         if (item.fresh) {
@@ -1222,10 +1245,15 @@ const Folder = ({
         let lift = 0;
         let fade = 1;
         let magnet = false;
+        const near = s.focusFit && state.focus >= 0 ? index - state.focus : 0;
         if (state.focus === index) {
-          target = { x: geometry.w / 2, y: focusY, z: 0, r: 0, ry: 0, s: focusScale };
+          target = { x: focusX, y: focusY, z: 0, r: 0, ry: 0, s: focusScale };
           lift = 2.4;
           item.layer = 'focus';
+        } else if (near && Math.abs(near) === 1 && item.place !== 'out') {
+          target = { x: focusX + near * geometry.docW * focusScale * 0.68, y: focusY + 24, z: 0, r: near * 4, ry: 0, s: focusScale * 0.8 };
+          lift = 1.6;
+          item.layer = 'near';
         } else if (drag && drag.index === index) {
           const [vx] = velocityOf(drag.samples);
           target = {
@@ -1437,6 +1465,7 @@ const Folder = ({
         if (item.layer === 'out') layer = LAYERS.out + outs.indexOf(index);
         if (item.layer === 'drag') layer = LAYERS.drag;
         if (item.layer === 'focus') layer = LAYERS.focus;
+        if (item.layer === 'near') layer = LAYERS.near;
         matrices.push({ index, matrix, layer, alpha: clamp(item.alpha.value, 0, 1), inside: item.layer === 'inside' });
         if (!node) return;
         node.style.transform = toCss(matrix);
@@ -1533,7 +1562,7 @@ const Folder = ({
       drag.scale = item.place === 'out' ? item.outS : item.s.value;
       drag.clip = clipBounds();
       state.suppressClick = true;
-      if (state.focus === drag.index) state.focus = -1;
+      if (state.focus === drag.index) { state.focus = -1; settingsRef.current.setFocused(-1); }
       item.elevated = item.place === 'out' || !inPocket(item);
       root.dataset.dragging = '';
     };
@@ -1674,16 +1703,23 @@ const Folder = ({
       if (root.contains(event.target)) return;
       const s = settingsRef.current;
       if (state.focus >= 0) {
+        if (event.target.closest?.('[data-folder-ui]')) return;
         state.focus = -1;
+        settingsRef.current.setFocused(-1);
         wake();
       }
       if (s.open && s.closeOnOutsideClick) setOpenRef.current(false);
     };
 
     const onKey = event => {
+      if (state.focus >= 0 && settingsRef.current.focusFit && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+        engineRef.current?.step(event.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
       if (event.key !== 'Escape') return;
       if (state.focus >= 0) {
         state.focus = -1;
+        settingsRef.current.setFocused(-1);
         wake();
         return;
       }
@@ -1728,15 +1764,24 @@ const Folder = ({
         return true;
       },
       interactive: index => settingsRef.current.open || state.items[index]?.place === 'out' || state.focus === index,
+      step: d => {
+        if (state.focus < 0) return;
+        const next = clamp(state.focus + d, 0, state.items.length - 1);
+        state.focus = next;
+        settingsRef.current.setFocused(next);
+        wake();
+      },
       select: index => {
         const s = settingsRef.current;
         if (s.zoomOnClick) state.focus = state.focus === index ? -1 : index;
+        s.setFocused(state.focus);
         s.onItemClick?.(s.entries[index], index);
         wake();
       },
       blur: () => {
         if (state.focus < 0) return false;
         state.focus = -1;
+        settingsRef.current.setFocused(-1);
         wake();
         return true;
       }
@@ -1841,7 +1886,7 @@ const Folder = ({
       data-open={isOpen ? '' : undefined}
       data-gl={glass && gpu ? '' : undefined}
       data-draggable={draggable ? '' : undefined}
-      style={vars}
+      style={focusFit && focused >= 0 ? { ...vars, zIndex: 200 } : vars}
     >
       <div
         className="folder-stage"
@@ -1921,6 +1966,17 @@ const Folder = ({
         )}
       </div>
 
+      {focusFit && focused >= 0 && typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            <div data-folder-ui="" className="folder-focus-backdrop" onClick={() => engineRef.current?.blur()} />
+            <button data-folder-ui="" className="folder-focus-arrow prev" disabled={focused <= 0} onClick={() => engineRef.current?.step(-1)} aria-label="Previous">←</button>
+            <button data-folder-ui="" className="folder-focus-arrow next" disabled={focused >= count - 1} onClick={() => engineRef.current?.step(1)} aria-label="Next">→</button>
+            <div data-folder-ui="" className="folder-focus-count">{focused + 1} / {count}</div>
+            <button data-folder-ui="" className="folder-focus-close" onClick={() => engineRef.current?.blur()} aria-label="Close">✕</button>
+          </>,
+          document.body
+        )}
       {label && (
         <span ref={measureRef} className="folder-tab-text folder-measure" aria-hidden="true">
           {label}
