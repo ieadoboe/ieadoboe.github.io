@@ -2,7 +2,7 @@ import MagicBento from '../rb/MagicBento.jsx';
 import SpotlightCard from '../rb/SpotlightCard.jsx';
 import BlurText from '../rb/BlurText.jsx';
 import ClickSpark from '../rb/ClickSpark.jsx';
-import { services } from './Home.jsx';
+import { services } from './HomeV2.jsx';
 
 const ways = [
   ['Project', 'A fixed scope with a clear finish line, such as an MVP or a redesign.'],

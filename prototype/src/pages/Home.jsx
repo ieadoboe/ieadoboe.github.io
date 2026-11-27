@@ -1,127 +1,296 @@
 import { useEffect, useState } from 'react';
-import Topography from '../rb/Topography.jsx';
-import BlurText from '../rb/BlurText.jsx';
-import RotatingText from '../rb/RotatingText.jsx';
-import Lanyard from '../rb/Lanyard.jsx';
-import LogoLoop from '../rb/LogoLoop.jsx';
-import Folder from '../rb/Folder.jsx';
-import MagicBento from '../rb/MagicBento.jsx';
-import Stepper, { Step } from '../rb/Stepper.jsx';
+import { HugeiconsIcon } from '@hugeicons/react';
+import {
+  SmartPhone01Icon, PaintBoardIcon, SourceCodeIcon, AiBrain01Icon, ChartLineData01Icon, TestTube01Icon,
+  DatabaseIcon, Task01Icon, Home01Icon, ArrowUpRight01Icon, Mail01Icon, UserIcon, PencilEdit01Icon,
+  Cursor01Icon, Github01Icon, Linkedin01Icon, NewTwitterIcon, Add01Icon, Notebook01Icon, Calendar03Icon
+} from '@hugeicons/core-free-icons';
 import Grainient from '../rb/Grainient.jsx';
-import ClickSpark from '../rb/ClickSpark.jsx';
-import { makeBadge, makeStrap } from '../components/badge.js';
-import { projects, orgs } from '../data.js';
+import { ph } from '../data.js';
+import './home.css';
 
-export const services = [
-  { label: '01', title: 'Products, designed and built', description: 'Web and mobile apps end to end: UX, UI, front end, back end, payments and launch.', colSpan: 2, rowSpan: 2, visual: (
-    <svg viewBox="0 0 320 150" width="100%" height="100%" fill="none"><rect x="20" y="14" width="200" height="124" rx="12" stroke="#2340C8" strokeOpacity=".5" strokeWidth="2"/><rect x="34" y="34" width="80" height="10" rx="5" fill="#2340C8" fillOpacity=".5"/><rect x="34" y="54" width="170" height="60" rx="8" fill="#E6ECFF"/><rect x="236" y="30" width="64" height="112" rx="14" stroke="#2340C8" strokeWidth="2" fill="#fff"/><rect x="246" y="46" width="44" height="30" rx="6" fill="#2340C8" fillOpacity=".8"/><rect x="246" y="84" width="44" height="6" rx="3" fill="#2340C8" fillOpacity=".35"/><rect x="246" y="96" width="30" height="6" rx="3" fill="#2340C8" fillOpacity=".35"/></svg>
-  ) },
-  { label: '02', title: 'AI features that hold up', description: 'Assistants, search over your documents and automations, tested on real use.' },
-  { label: '03', title: 'Data that makes sense', description: 'Models, pipelines and dashboards for scientific or operational data.' },
-  { label: 'Pricing', title: 'Every project starts with a free call', description: 'Then a clear written quote with scope and timeline.', colSpan: 2 }
+const I = ({ icon, size = 18, ...p }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.6} {...p} />;
+const Arrow = ({ size = 16 }) => <I icon={ArrowUpRight01Icon} size={size} />;
+const go = id => e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
+
+const avatar = ph('IA', '#C9D3FF', '#E9E2FF', 200, 200);
+const socials = [
+  [Github01Icon, 'https://github.com/ieadoboe', 'GitHub'],
+  [Linkedin01Icon, 'https://www.linkedin.com/in/isaacedemadoboe', 'LinkedIn'],
+  [NewTwitterIcon, 'https://twitter.com/ieadoboe', 'X']
+];
+const orgs = ['Townsquare', 'CAIR', 'Memorial', 'Newmont', 'VRA'];
+
+const work = [
+  ['Case Study: Townsquare', 'Local marketplace: three mobile apps and a web platform.', '#2340C8', '#7E93FF', '#townsquare'],
+  ['LLM tools at CAIR', 'LLM-powered apps for a university research data centre.', '#0F6E4C', '#4CC79A', '#work'],
+  ['Surrogate-model optimisation', 'Four ML surrogates standing in for costly simulations.', '#4B2FB0', '#A48BFF', '#work'],
+  ['Heatwave storylines', 'MSc research: a catalogue of extreme heat and worse-case versions.', '#B4472A', '#F2A65A', '#work'],
+  ['AI code completion', '[One-line summary of the project.]', '#1F2937', '#64748B', '#work']
 ];
 
-export default function Home() {
-  const [badge, setBadge] = useState(null);
+const skills = [
+  [SmartPhone01Icon, 'Mobile & Web App Design + Build', 'Designing and building apps people enjoy using, from first sketch to the store listing.'],
+  [PaintBoardIcon, 'Product & UI/UX Design', 'User flows, wireframes, design systems and polished interfaces in Figma.'],
+  [SourceCodeIcon, 'Full-Stack Development', 'TypeScript, React, Next.js, React Native and Postgres, deployed and maintained.'],
+  [AiBrain01Icon, 'AI Features & LLM Apps', 'Retrieval, chat, agents and automations built into real products, not bolted on.'],
+  [ChartLineData01Icon, 'Data & Machine Learning', 'Models, pipelines and dashboards in Python and PyTorch, from data cleaning to deployment.'],
+  [TestTube01Icon, 'Research & Scientific Computing', 'HPC, simulation and careful experiments: the habits behind decisions that hold up.'],
+  [DatabaseIcon, 'Backend & Databases', 'APIs, auth, payments and data models that stay fast as products grow.'],
+  [Task01Icon, 'Project Management', 'Scoping, planning and steady delivery, with clear updates along the way.']
+];
+
+const steps = [
+  ['Discovery', 'Goals, ideas and scope are checked so we agree on what success looks like.'],
+  ['Design', 'Flows and screens are designed and tested before any heavy building.'],
+  ['Build & Iterate', 'The product is built in small, reviewable steps, with feedback each week.'],
+  ['Ship', 'Launch, hand-off and documentation, plus support after release.']
+];
+
+const edu = [
+  ['MSc Scientific Computing', 'Memorial University', '2027'],
+  ['Master of Data Science', 'Memorial University', '2025'],
+  ['BSc Electrical Engineering', 'KNUST', '2021'],
+  ['[Certificate or course]', '[Issuer]', '2025']
+];
+
+const quotes = [
+  ['[Short testimonial about working with Isaac: what he built and how it went.]', '[Client name]', '[Role, Company]'],
+  ['[Second testimonial, ideally from a manager or teammate.]', '[Name]', '[Role, Company]'],
+  ['[Third testimonial, from a research or freelance collaborator.]', '[Name]', '[Role, Organisation]']
+];
+
+const posts = [
+  ['What is MCP?', 'Jan 6, 2026', AiBrain01Icon],
+  ['DeepSeek changes the AI game, and here’s how', 'Feb 7, 2025', ChartLineData01Icon],
+  ['Building my portfolio site with Next.js, Tailwind and Velite in 3 weeks', 'Jan 11, 2025', SourceCodeIcon]
+];
+
+function Nav() {
+  const [show, setShow] = useState(false);
   useEffect(() => {
-    document.fonts.ready.then(() => setBadge({ front: makeBadge(), strap: makeStrap() }));
+    const on = () => setShow(window.scrollY > 380);
+    on();
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
   }, []);
+  return (
+    <nav className={`d-nav${show ? ' show' : ''}`}>
+      <a href="#" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="Home"><I icon={Home01Icon} size={15} /></a>
+      <a href="#" onClick={go('projects')}>Projects</a>
+      <a href="#" onClick={go('skills')}>Skill set</a>
+      <a href="#" onClick={go('articles')}>Articles</a>
+      <a href="#" onClick={go('contact')} className="on">Contact</a>
+    </nav>
+  );
+}
+
+const Id = ({ small }) => (
+  <div className={`d-id${small ? ' small' : ''}`}>
+    <img src={avatar} alt="Isaac Edem Adoboe" />
+    <div>
+      <p className="d-name">Isaac Edem Adoboe</p>
+      <p className="d-sub">Design, Full-Stack Engineering & AI</p>
+      <div className="d-social">{socials.map(([ic, href, label]) => <a key={label} href={href} aria-label={label}><I icon={ic} size={16} /></a>)}</div>
+    </div>
+  </div>
+);
+
+const Head = ({ title, children }) => (
+  <div className="d-head"><h2>{title}</h2>{children && <p>{children}</p>}</div>
+);
+
+export default function Home() {
+  const [open, setOpen] = useState(null);
+  const [year, setYear] = useState(null);
+  const [q, setQ] = useState(0);
+  const [sent, setSent] = useState(false);
+  useEffect(() => { const t = setInterval(() => setQ(v => (v + 1) % quotes.length), 6000); return () => clearInterval(t); }, []);
+  const years = [...new Set(edu.map(e => e[2]))].sort().reverse();
 
   return (
-    <>
-      <section className="hero">
-        <div className="hero-bg"><Topography lightMode color="#2340C8" opacity={0.55} lineCount={26} tilt={38} speed={0.2} /></div>
-        <div className="hero-fade" />
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="badge-pill"><span className="pulse-dot" />Taking on new projects for 2027</p>
-            <h1 className="display">
-              <BlurText text="Hi, I'm Isaac." delay={90} />
-              <BlurText text="I design & build" delay={90} />
-              <span className="rot-line">
-                <RotatingText
-                  texts={['web apps', 'mobile apps', 'AI features']}
-                  rotationInterval={2400}
-                  staggerDuration={0.02}
-                  mainClassName="rot-main"
-                />
-              </span>
-            </h1>
-            <p className="lede">A developer who designs, with AI built into products from day one. Based in St. John's, Newfoundland, trained as a scientist, and happiest turning messy ideas into apps people enjoy.</p>
-            <div className="cta-row">
-              <ClickSpark className="spark" sparkColor="#2340C8"><a className="btn btn-dark" href="#work">See my work →</a></ClickSpark>
-              <a className="btn btn-light" href="#contact">Book a free call</a>
-            </div>
-          </div>
-          <div className="hero-lanyard">
-            {badge && (
-              <Lanyard frontImage={badge.front} backImage={badge.front} strapImage={badge.strap} strapColor="#2340C8" finish="glossy" size={0.42} anchor={0.5} />
-            )}
-          </div>
-        </div>
-      </section>
+    <div className="d-page">
+      <Nav />
 
-      <section className="logos">
-        <p className="muted center">Places I've built things for</p>
-        <LogoLoop
-          logos={orgs.map(o => ({ node: <span className="org">{o}</span>, title: o }))}
-          speed={60}
-          gap={64}
-          logoHeight={34}
-          fadeOut
-          pauseOnHover
-          ariaLabel="Organisations"
-        />
-      </section>
-
-      <section className="wrap section">
-        <div className="section-head">
-          <div><p className="eyebrow">Selected work</p><h2 className="h2">Open a folder</h2></div>
-          <a className="link-strong" href="#work">All projects →</a>
-        </div>
-        <div className="folder-grid two">
-          {projects.map(p => (
-            <article key={p.slug} className="folder-card" style={{ background: p.soft }}>
-              <div className="fstage">
-                <Folder items={p.docs} label={p.title} color={p.color} theme="light" size={1} />
+      <section className="d-hero">
+        <div className="d-swing">
+          <div className="d-strap"><span /></div>
+          <div className="d-badge">
+            <span className="d-slot" />
+            <div className="d-badge-in">
+              <div className="d-bars"><i className="on" /><i /><i /></div>
+              <Id />
+              <h1>I design and build web & mobile products with AI built in.</h1>
+              <p className="d-muted">I’ve designed and shipped three mobile apps and a web platform end to end, and built LLM-powered tools for a university research centre. Trained as a scientist, I bring a researcher’s habits to product work: test the assumptions, then measure what ships.</p>
+              <div className="d-cta">
+                <a className="d-btn-dark" href="#" onClick={go('contact')}>Contact me <span><Arrow /></span></a>
+                <a className="d-btn-light" href="#" onClick={go('projects')}>My work</a>
               </div>
-              <div className="folder-meta"><span>{p.tag}</span><span>{p.year}</span></div>
-              <h3 className="h3">{p.title}</h3>
-              <p className="body-muted">{p.blurb}</p>
-              <a className="link-strong" href={p.href}>Read the case study →</a>
-            </article>
+            </div>
+            <p className="d-avail"><I icon={Cursor01Icon} size={13} /> Available <b>Worldwide</b></p>
+          </div>
+        </div>
+      </section>
+
+      <section className="d-col d-logos">
+        <p>Worked with:</p>
+        <div>{orgs.map(o => <span key={o}>{o}</span>)}</div>
+      </section>
+
+      <section className="d-col" id="projects">
+        <Head title="My work">A few selected works. More projects on <a href="https://github.com/ieadoboe">GitHub</a></Head>
+        <div className="d-work">
+          {work.map(([t, d, a, b, href]) => (
+            <a key={t} className="d-proj" href={href} style={{ '--a': a, '--b': b }}>
+              <div className="d-proj-art"><span>{t.replace('Case Study: ', '').split(' ').map(w => w[0]).slice(0, 2).join('')}</span><em>[Project image]</em></div>
+              <div className="d-proj-bar">
+                <span className="d-proj-ico">{t.replace('Case Study: ', '')[0]}</span>
+                <div><strong>{t}</strong><small>{d}</small></div>
+                <span className="d-round"><Arrow size={14} /></span>
+              </div>
+            </a>
           ))}
         </div>
       </section>
 
-      <section className="wrap section">
-        <div className="section-head"><div><p className="eyebrow">How I can help</p><h2 className="h2">From first sketch to the App Store</h2></div></div>
-        <MagicBento items={services} theme="light" glowColor="#2340C8" columns={4} rowHeight={190} radius={28} enableStars particleCount={12} enableTilt={false} />
+      <section className="d-col narrow" id="skills">
+        <Head title="Skill Set">Generalist across design, code and data</Head>
+        <ul className="d-skills">
+          {skills.map(([ic, t, d], i) => (
+            <li key={t} className={open === i ? 'open' : ''}>
+              <button onClick={() => setOpen(open === i ? null : i)}><I icon={ic} size={17} /><span>{t}</span><I icon={Add01Icon} size={16} className="d-plus" /></button>
+              <p>{d}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      <section className="wrap section">
-        <div className="section-head"><div><p className="eyebrow">How we'll work</p><h2 className="h2">Four simple steps</h2></div></div>
-        <div className="stepper-wrap"><Stepper theme="light" accentColor="#2340C8" nextButtonText="Next step" completeButtonText="Let's talk" completedContent={<div className="step-body"><h3 className="h3">Ready when you are.</h3><a className="btn btn-dark" href="#contact">Book a free call</a></div>}>
-          <Step><div className="step-body"><h3 className="h3">1. Get to know it</h3><p className="body-muted">Your goals, your users, and what success looks like.</p></div></Step>
-          <Step><div className="step-body"><h3 className="h3">2. Design it</h3><p className="body-muted">Clickable screens you can try before any code is written.</p></div></Step>
-          <Step><div className="step-body"><h3 className="h3">3. Build it</h3><p className="body-muted">Weekly updates you can tap through on your own phone.</p></div></Step>
-          <Step><div className="step-body"><h3 className="h3">4. Launch it</h3><p className="body-muted">Release, handover and support while real users arrive.</p></div></Step>
-        </Stepper></div>
-      </section>
-
-      <section className="wrap section">
-        <div className="cta-block">
-          <Grainient colors={['#1B2FA8', '#2340C8', '#5B6BEA', '#3A8FD9']} grainAmount={0.06} className="cta-bg" />
-          <div className="cta-inner">
-            <h2 className="display-sm">Got an idea? Let's make it real.</h2>
-            <p className="lede light">Tell me what you're building. I'll reply within a day with questions and next steps.</p>
-            <div className="cta-row center">
-              <ClickSpark className="spark" sparkColor="#FFFFFF"><a className="btn btn-white" href="#contact">Book a free 30-min call</a></ClickSpark>
-              <a className="btn btn-ghost" href="#contact">Send an email</a>
+      <section className="d-col">
+        <div className="d-shell">
+          <div className="d-steps-head">
+            <span className="d-four">4</span>
+            <div><strong>Step process</strong><p>A proven workflow for smooth collaboration and good results, whether for a full-time role, an ongoing partnership or a one-off project.</p></div>
+            <svg className="d-stairs" viewBox="0 0 120 90" aria-hidden="true">
+              {[[0, 84, 24, 84], [24, 84, 24, 62], [24, 62, 50, 62], [50, 62, 50, 40], [50, 40, 78, 40], [78, 40, 78, 18], [78, 18, 106, 18], [106, 18, 106, 0]].map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />)}
+            </svg>
+          </div>
+          {steps.map(([t, d], i) => (
+            <div key={t} className={`d-step${i % 2 ? ' flip' : ''}`}>
+              <p className="d-step-l">{i % 2 ? <strong>{t}</strong> : d}</p>
+              <div className="d-step-m"><i /><span>0{i + 1}</span></div>
+              <p className="d-step-r">{i % 2 ? d : <strong>{t}</strong>}</p>
             </div>
+          ))}
+          <a className="d-shell-link" href="#" onClick={go('contact')}>Grow your product or work with me <Arrow size={13} /></a>
+        </div>
+      </section>
+
+      <section className="d-col narrow">
+        <div className="d-head left"><h3>Education & Certs.</h3><p>My academic and professional milestones</p></div>
+        <div className="d-years">
+          {years.map(y => <button key={y} className={!year || year === y ? 'on' : ''} onClick={() => setYear(year === y ? null : y)}><i />{y}</button>)}
+        </div>
+        <ul className="d-edu">
+          {edu.filter(e => !year || e[2] === year).map(([t, s, y]) => <li key={t}><span>{t}</span><span>{s}</span><span>{y}</span></li>)}
+        </ul>
+      </section>
+
+      <section className="d-col">
+        <div className="d-head left"><h3>Professional Experience</h3></div>
+        <div className="d-stats">
+          <div><b>5<sup>+</sup></b><span>Years in software<br />& engineering</span></div>
+          <div><b>3<sup>+</sup></b><span>Apps and a web<br />platform shipped</span></div>
+        </div>
+        <div className="d-duo">
+          <div className="d-photo"><img src={ph('[Your photo]', '#D9DEEA', '#EEF0F5', 600, 600)} alt="" /></div>
+          <div className="d-dark">
+            <div className="d-dots">{Array.from({ length: 60 }, (_, i) => <i key={i} className={i < 51 ? 'on' : ''} />)}</div>
+            <b>[95]<small>%</small></b>
+            <span>[A stat you can back up]<br />[for example, on-time delivery]</span>
           </div>
         </div>
       </section>
-    </>
+
+      <section className="d-col wide">
+        <Head title="There’s proof of work" />
+        <div className="d-faces">{['#C9D3FF', '#FFD9C2', '#C8F0DC'].map(c => <i key={c} style={{ background: c }} />)}<i className="d-heart">♥</i></div>
+        <p className="d-loved">Trusted by teams<br /><span>who value products that work.</span></p>
+        <div className="d-phones">
+          <div className="d-ghost" />
+          <button className="d-phone" onClick={() => setQ((q + 1) % quotes.length)} aria-label="Next testimonial">
+            <span className="d-notch" />
+            <div className="d-bars">{quotes.map((_, i) => <i key={i} className={i <= q ? 'on' : ''} />)}</div>
+            <Id small />
+            <div className="d-quote">
+              <span className="d-stars">★★★★★</span>
+              <p>{quotes[q][0]}</p>
+              <strong>{quotes[q][1]}</strong><small>{quotes[q][2]}</small>
+            </div>
+          </button>
+          <div className="d-ghost" />
+        </div>
+      </section>
+
+      <section className="d-col">
+        <div className="d-promo">
+          <Grainient colors={['#2A0F2E', '#7A1E3A', '#C2552B', '#3B1650']} grainAmount={0.08} className="d-promo-bg" />
+          <div className="d-promo-in">
+            <h2>Design sense with an engineer’s rigour</h2>
+            <p>I’ve worked with a startup, a mining company and a research lab to ship things people use.</p>
+            <a className="d-btn-white" href="#" onClick={go('contact')}>Work with me <span><Arrow size={14} /></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section className="d-col" id="articles">
+        <Head title="Articles">Where I share ideas, notes and lessons on design, AI, research and building products.</Head>
+        <div className="d-shell soft">
+          {posts.map(([t, d, ic]) => (
+            <a key={t} className="d-post" href="#lab"><span className="d-post-ico"><I icon={ic} size={17} /></span><span>{t}</span><small>{d}</small></a>
+          ))}
+          <a className="d-shell-link" href="#lab">View all <Arrow size={13} /></a>
+        </div>
+      </section>
+
+      <section className="d-col">
+        <Head title="Stay in the Loop!">Get notes on design, AI, research and building products straight to your inbox.</Head>
+        <form className="d-sub-form" onSubmit={e => e.preventDefault()}>
+          <I icon={Mail01Icon} size={15} />
+          <input type="email" placeholder="Enter your Email" aria-label="Email" />
+          <button aria-label="Subscribe"><Arrow size={15} /></button>
+        </form>
+        <p className="d-fine">Unsubscribe at any time.</p>
+      </section>
+
+      <section className="d-col" id="contact">
+        <div className="d-foot-id">
+          <img src={avatar} alt="" />
+          <p className="d-name">Isaac Edem Adoboe</p>
+          <p className="d-sub">Design, Full-Stack & AI</p>
+          <div className="d-social round">{socials.map(([ic, href, label]) => <a key={label} href={href} aria-label={label}><I icon={ic} size={14} /></a>)}</div>
+        </div>
+        <div className="d-badge flat">
+          <div className="d-badge-in center">
+            <h2>Contact me</h2>
+            <p className="d-muted">Fill out the form with your enquiry, or reach out directly. I’ll reply within a day.</p>
+            {sent ? (
+              <p className="d-sent">Thanks! Your message is on its way.</p>
+            ) : (
+              <form className="d-form" onSubmit={e => { e.preventDefault(); setSent(true); }}>
+                <label><I icon={UserIcon} size={14} /><input placeholder="Name" required /></label>
+                <label><I icon={Mail01Icon} size={14} /><input type="email" placeholder="Email" required /></label>
+                <label className="area"><I icon={PencilEdit01Icon} size={14} /><textarea placeholder="Your text here" rows={3} /></label>
+                <button>Send message</button>
+              </form>
+            )}
+            <p className="d-alt"><I icon={Calendar03Icon} size={14} /> Let’s chat!</p>
+            <a className="d-green" href="#contact">Book a 20-minute call</a>
+            <p className="d-alt"><I icon={Notebook01Icon} size={14} /> Or send a direct e-mail</p>
+            <a className="d-green" href="#contact">[your email]</a>
+            <p className="d-copy">© Copyright 2026. All rights reserved.</p>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
