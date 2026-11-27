@@ -27,7 +27,6 @@ export default function BizCard() {
               <div className="bc-who"><strong>Isaac Edem Adoboe</strong><span>Designer-minded full-stack developer</span></div>
               <span className="bc-loc">St. John’s, NL · Remote<em>Tap to flip ↻</em></span>
             </div>
-            <p className="bc-pill"><i /> Available worldwide · taking projects for 2027</p>
             <h1>I design and build web & mobile products <mark>with AI built in.</mark></h1>
             <p className="bc-lede">I’ve designed and shipped three mobile apps and a web platform end to end, and built LLM-powered tools for a university research centre. Trained as a scientist, I bring a researcher’s habits to product work: test the assumptions, then measure what ships.</p>
             <span className="bc-stripe" />
