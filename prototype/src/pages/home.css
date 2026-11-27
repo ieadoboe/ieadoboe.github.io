@@ -1,5 +1,5 @@
-@font-face{font-family:'Geist Pixel';src:url('../fonts/GeistPixel-Square.woff2') format('woff2');font-display:swap}
-.d-page{--ink:#171717;--mute:#737373;--soft:#f6f6f6;--line:#ececec;--blue:#2340C8;background:#fff;color:var(--ink);font-family:'Geist Pixel',ui-monospace,monospace;letter-spacing:-.04em;padding-bottom:60px;overflow-x:hidden}
+/* Gilroy is licensed: drop Gilroy woff2 files in src/fonts and add @font-face rules; until then Plus Jakarta Sans stands in. */
+.d-page{--ink:#171717;--mute:#737373;--soft:#f6f6f6;--line:#ececec;--blue:#2340C8;background:#fff;color:var(--ink);font-family:'Gilroy','Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;padding-bottom:60px;overflow-x:hidden}
 .d-page *{box-sizing:border-box}
 .d-page a{color:inherit;text-decoration:none}
 .d-page button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -207,3 +207,61 @@
   .d-dark b{font-size:40px}
   .d-phone{width:280px;height:560px}
 }
+
+/* ---------- fun, colourful version ---------- */
+.fun{--blue:#2340C8;--coral:#FF7A59;--sun:#FFC93C;--mint:#3DD6A3;--sky:#4AA8FF;--violet:#7B5CFF;--pink:#FF7AC6;--ink:#14141F;--mute:#6B6B80}
+.fun h1,.fun h2,.fun h3,.fun .d-four,.fun .d-stats b,.fun .d-dark b,.fun .d-years button{font-weight:800!important;letter-spacing:-.04em!important}
+.fun .d-head h2{font-size:52px}
+.fun .d-head p,.fun .d-muted{font-weight:500}
+.f-hero{position:relative;padding-bottom:20px}
+.f-lanyard{height:min(560px,64vh);width:100%}
+.f-intro{margin-top:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.f-pill{display:inline-flex;align-items:center;gap:8px;background:#F2FBF7;color:#06422F;border:1px solid #CBEFE0;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;margin-bottom:24px!important}
+.f-pill i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(61,214,163,.2)}
+.f-intro h1{font-size:52px;line-height:1.02;margin-bottom:22px}
+.f-intro mark{background:linear-gradient(90deg,var(--coral),var(--pink) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.f-intro .d-cta{justify-content:center}
+.fun .d-btn-dark{background:var(--ink);font-weight:600}
+.fun .d-btn-dark span{background:var(--sun)}
+.fun .d-btn-light{font-weight:600;background:#F3F1FF;color:#3B2BA8}
+.fun .d-logos div span{color:var(--c);font-weight:800;font-size:17px}
+.f-work{display:flex;flex-direction:column;align-items:center;gap:56px;padding-top:40px}
+.f-folder{display:flex;justify-content:center;width:100%}
+.f-cover{position:absolute;inset:0;padding:calc(16px * var(--folder-scale)) calc(16px * var(--folder-scale));display:flex;flex-direction:column;align-items:flex-start;gap:calc(4px * var(--folder-scale));color:#fff;text-align:left;pointer-events:none}
+.f-tag{font-size:calc(5.4px * var(--folder-scale));font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.25);padding:calc(2px * var(--folder-scale)) calc(6px * var(--folder-scale));border-radius:99px}
+.f-cover strong{font-size:calc(15px * var(--folder-scale));font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:calc(2px * var(--folder-scale))}
+.f-cover p{font-size:calc(6.4px * var(--folder-scale));font-weight:500;line-height:1.3;opacity:.92;max-width:88%}
+.f-open{margin-top:auto;display:inline-flex;align-items:center;gap:4px;font-size:calc(5.4px * var(--folder-scale));font-weight:700;opacity:.9}
+.fun .d-skills button{font-weight:600}
+.fun .d-skills button>svg:first-child{width:34px;height:34px;padding:8px;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c)}
+.fun .d-skills p{padding-left:46px}
+.fun .d-steps-head{background:linear-gradient(135deg,var(--violet),#5A3DE0)}
+.fun .d-stairs{stroke:var(--sun)}
+.fun .d-step-m i{border-color:var(--c)}
+.fun .d-step{border:2px solid transparent;transition:border-color .2s,transform .2s}
+.fun .d-step:hover{border-color:var(--c);transform:translateY(-2px)}
+.fun .d-years button.on{color:var(--ink)}
+.fun .d-years button.on i{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 25%,transparent)}
+.fun .d-stats{border:0;background:#FFF6E0}
+.fun .d-stats div:nth-child(2) b{color:var(--coral)}
+.fun .d-stats div:first-child b{color:var(--sky)}
+.fun .d-dark{background:linear-gradient(160deg,var(--coral),#F0476B)}
+.fun .d-dots i{background:rgba(255,255,255,.3)}
+.fun .d-dots i.on{background:#fff}
+.fun .d-photo{background:var(--sky)}
+.fun .d-phone{background:linear-gradient(180deg,var(--violet) 0%,#3B1FB3 100%)!important}
+.fun .d-stars{color:var(--sun)}
+.fun .d-ghost:first-child{background:linear-gradient(90deg,#FFF6E0,#FFEBD9)}
+.fun .d-ghost:last-child{background:linear-gradient(90deg,#E5F8F0,#E6F1FF)}
+.fun .d-faces .d-heart{background:var(--pink)}
+.fun .d-promo{background:var(--violet)}
+.fun .d-btn-white span{background:var(--ink)}
+.fun .d-post-ico{background:var(--c)}
+.fun .d-post{font-weight:600}
+.fun .d-shell.soft{background:#F3F1FF}
+.fun .d-sub-form button{background:var(--coral)!important}
+.fun .d-form button{background:var(--ink);font-weight:600}
+.fun .d-green{color:#0F9D6A!important;font-weight:700}
+.fun .d-nav a.on{background:var(--sun)}
+@media (max-width:600px){.f-intro h1{font-size:38px}.fun .d-head h2{font-size:40px}.f-lanyard{height:440px}}
+.f-cover.ink{color:#3A2A00}.f-cover.ink .f-tag{background:rgba(0,0,0,.08)}

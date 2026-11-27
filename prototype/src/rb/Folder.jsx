@@ -788,6 +788,7 @@ const Folder = ({
   theme = 'dark',
   className = '',
   style,
+  cover,
   children
 }) => {
   const rootRef = useRef(null);
@@ -1902,7 +1903,7 @@ const Folder = ({
         {book && <span ref={shadeRef} className="folder-layer folder-shade" aria-hidden="true" />}
 
         <div ref={frontRef} className="folder-layer folder-front" data-face="outer" aria-hidden="true">
-          <div className="folder-face folder-face-outer" />
+          <div className="folder-face folder-face-outer">{cover}</div>
           {book && (
             <div className="folder-face folder-face-inner">
               <span className="folder-inner-gutter" />

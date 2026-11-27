@@ -6,9 +6,13 @@ import {
   Cursor01Icon, Github01Icon, Linkedin01Icon, NewTwitterIcon, Add01Icon, Notebook01Icon, Calendar03Icon
 } from '@hugeicons/core-free-icons';
 import Grainient from '../rb/Grainient.jsx';
+import Lanyard from '../rb/Lanyard.jsx';
+import Folder from '../rb/Folder.jsx';
+import { makeFunBadge, makeFunStrap } from '../components/badge.js';
 import { ph } from '../data.js';
 import './home.css';
 
+const PAL = ['#4AA8FF', '#FF7A59', '#3DD6A3', '#7B5CFF', '#FFC93C', '#FF7AC6'];
 const I = ({ icon, size = 18, ...p }) => <HugeiconsIcon icon={icon} size={size} strokeWidth={1.6} {...p} />;
 const Arrow = ({ size = 16 }) => <I icon={ArrowUpRight01Icon} size={size} />;
 const go = id => e => { e.preventDefault(); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
@@ -19,15 +23,21 @@ const socials = [
   [Linkedin01Icon, 'https://www.linkedin.com/in/isaacedemadoboe', 'LinkedIn'],
   [NewTwitterIcon, 'https://twitter.com/ieadoboe', 'X']
 ];
-const orgs = ['Townsquare', 'CAIR', 'Memorial', 'Newmont', 'VRA'];
+const orgs = [['Townsquare', '#4AA8FF'], ['CAIR', '#3DD6A3'], ['Memorial', '#7B5CFF'], ['Newmont', '#FF7A59'], ['VRA', '#FFC93C']];
 
 const work = [
-  ['Case Study: Townsquare', 'Local marketplace: three mobile apps and a web platform.', '#2340C8', '#7E93FF', '#townsquare'],
-  ['LLM tools at CAIR', 'LLM-powered apps for a university research data centre.', '#0F6E4C', '#4CC79A', '#work'],
-  ['Surrogate-model optimisation', 'Four ML surrogates standing in for costly simulations.', '#4B2FB0', '#A48BFF', '#work'],
-  ['Heatwave storylines', 'MSc research: a catalogue of extreme heat and worse-case versions.', '#B4472A', '#F2A65A', '#work'],
-  ['AI code completion', '[One-line summary of the project.]', '#1F2937', '#64748B', '#work']
+  ['Case study', 'Townsquare', 'Local marketplace: three mobile apps and a web platform, designed and built end to end.', '2025–26', '#4AA8FF', '#townsquare', [['Shopper app', 'Browse, order, track'], ['Seller app', 'Listings and payouts'], ['Web platform', 'townsquar.com']]],
+  ['AI · LLM apps', 'LLM tools at CAIR', 'LLM-powered apps for a university research data centre.', '2026', '#3DD6A3', '#work', [['Chat interface', '[Screenshot]'], ['Retrieval', '[How it works]'], ['Architecture', '[Diagram]']]],
+  ['Machine learning', 'Surrogate models', 'Four ML surrogates standing in for costly simulations.', '[Year]', '#7B5CFF', '#work', [['Model comparison', '4 surrogates'], ['Convergence', '[Plot]'], ['Pipeline', '[Diagram]']]],
+  ['Climate research', 'Heatwave storylines', 'MSc research: a catalogue of extreme heat and worse-case versions.', '2025–27', '#FF7A59', '#work', [['Catalogue', 'Historical events'], ['Storylines', '[Chart]'], ['Maps', '[Figure]']]],
+  ['AI tooling', 'AI code completion', '[One-line summary of the project.]', '[Year]', '#FFC93C', '#work', [['Demo', '[GIF]'], ['Model', '[Details]'], ['Results', '[Chart]']]]
 ];
+const useFolderSize = () => {
+  const calc = () => Math.min(2.35, (Math.min(window.innerWidth, 582) - 32) / 224);
+  const [s, set] = useState(calc);
+  useEffect(() => { const on = () => set(calc()); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on); }, []);
+  return s;
+};
 
 const skills = [
   [SmartPhone01Icon, 'Mobile & Web App Design + Build', 'Designing and building apps people enjoy using, from first sketch to the store listing.'],
@@ -105,50 +115,59 @@ export default function Home() {
   const [year, setYear] = useState(null);
   const [q, setQ] = useState(0);
   const [sent, setSent] = useState(false);
+  const [badge, setBadge] = useState(null);
+  const fsize = useFolderSize();
+  useEffect(() => { document.fonts.ready.then(() => setBadge({ front: makeFunBadge(), strap: makeFunStrap() })); }, []);
   useEffect(() => { const t = setInterval(() => setQ(v => (v + 1) % quotes.length), 6000); return () => clearInterval(t); }, []);
   const years = [...new Set(edu.map(e => e[2]))].sort().reverse();
 
   return (
-    <div className="d-page">
+    <div className="d-page fun">
       <Nav />
 
-      <section className="d-hero">
-        <div className="d-swing">
-          <div className="d-strap"><span /></div>
-          <div className="d-badge">
-            <span className="d-slot" />
-            <div className="d-badge-in">
-              <div className="d-bars"><i className="on" /><i /><i /></div>
-              <Id />
-              <h1>I design and build web & mobile products with AI built in.</h1>
-              <p className="d-muted">I’ve designed and shipped three mobile apps and a web platform end to end, and built LLM-powered tools for a university research centre. Trained as a scientist, I bring a researcher’s habits to product work: test the assumptions, then measure what ships.</p>
-              <div className="d-cta">
-                <a className="d-btn-dark" href="#" onClick={go('contact')}>Contact me <span><Arrow /></span></a>
-                <a className="d-btn-light" href="#" onClick={go('projects')}>My work</a>
-              </div>
-            </div>
-            <p className="d-avail"><I icon={Cursor01Icon} size={13} /> Available <b>Worldwide</b></p>
+      <section className="f-hero">
+        <div className="f-lanyard">
+          {badge && <Lanyard frontImage={badge.front} backImage={badge.front} strapImage={badge.strap} strapColor="#FFC93C" finish="glossy" size={0.62} anchor="center" />}
+        </div>
+        <div className="d-col f-intro">
+          <p className="f-pill"><i /> Available worldwide · taking projects for 2027</p>
+          <h1>I design and build web & mobile products <mark>with AI built in.</mark></h1>
+          <p className="d-muted">I’ve designed and shipped three mobile apps and a web platform end to end, and built LLM-powered tools for a university research centre. Trained as a scientist, I bring a researcher’s habits to product work: test the assumptions, then measure what ships.</p>
+          <div className="d-cta">
+            <a className="d-btn-dark" href="#" onClick={go('contact')}>Contact me <span><Arrow /></span></a>
+            <a className="d-btn-light" href="#" onClick={go('projects')}>My work</a>
           </div>
         </div>
       </section>
 
       <section className="d-col d-logos">
         <p>Worked with:</p>
-        <div>{orgs.map(o => <span key={o}>{o}</span>)}</div>
+        <div>{orgs.map(([o, c]) => <span key={o} style={{ '--c': c }}>{o}</span>)}</div>
       </section>
 
       <section className="d-col" id="projects">
         <Head title="My work">A few selected works. More projects on <a href="https://github.com/ieadoboe">GitHub</a></Head>
-        <div className="d-work">
-          {work.map(([t, d, a, b, href]) => (
-            <a key={t} className="d-proj" href={href} style={{ '--a': a, '--b': b }}>
-              <div className="d-proj-art"><span>{t.replace('Case Study: ', '').split(' ').map(w => w[0]).slice(0, 2).join('')}</span><em>[Project image]</em></div>
-              <div className="d-proj-bar">
-                <span className="d-proj-ico">{t.replace('Case Study: ', '')[0]}</span>
-                <div><strong>{t}</strong><small>{d}</small></div>
-                <span className="d-round"><Arrow size={14} /></span>
-              </div>
-            </a>
+        <div className="f-work">
+          {work.map(([tag, t, d, yr, color, href, docs]) => (
+            <div key={t} className="f-folder">
+              <Folder
+                items={docs.map(([title, description]) => ({ title, description }))}
+                color={color}
+                theme="light"
+                size={fsize}
+                label={yr}
+                tabPosition="right"
+                onItemClick={() => { window.location.hash = href.slice(1); }}
+                cover={
+                  <div className={`f-cover${color === "#FFC93C" ? " ink" : ""}`}>
+                    <span className="f-tag">{tag}</span>
+                    <strong>{t}</strong>
+                    <p>{d}</p>
+                    <span className="f-open">Click to open <Arrow size={13} /></span>
+                  </div>
+                }
+              />
+            </div>
           ))}
         </div>
       </section>
@@ -157,7 +176,7 @@ export default function Home() {
         <Head title="Skill Set">Generalist across design, code and data</Head>
         <ul className="d-skills">
           {skills.map(([ic, t, d], i) => (
-            <li key={t} className={open === i ? 'open' : ''}>
+            <li key={t} className={open === i ? 'open' : ''} style={{ '--c': PAL[i % PAL.length] }}>
               <button onClick={() => setOpen(open === i ? null : i)}><I icon={ic} size={17} /><span>{t}</span><I icon={Add01Icon} size={16} className="d-plus" /></button>
               <p>{d}</p>
             </li>
@@ -175,7 +194,7 @@ export default function Home() {
             </svg>
           </div>
           {steps.map(([t, d], i) => (
-            <div key={t} className={`d-step${i % 2 ? ' flip' : ''}`}>
+            <div key={t} className={`d-step${i % 2 ? ' flip' : ''}`} style={{ '--c': PAL[i] }}>
               <p className="d-step-l">{i % 2 ? <strong>{t}</strong> : d}</p>
               <div className="d-step-m"><i /><span>0{i + 1}</span></div>
               <p className="d-step-r">{i % 2 ? d : <strong>{t}</strong>}</p>
@@ -188,7 +207,7 @@ export default function Home() {
       <section className="d-col narrow">
         <div className="d-head left"><h3>Education & Certs.</h3><p>My academic and professional milestones</p></div>
         <div className="d-years">
-          {years.map(y => <button key={y} className={!year || year === y ? 'on' : ''} onClick={() => setYear(year === y ? null : y)}><i />{y}</button>)}
+          {years.map((y, i) => <button style={{ '--c': PAL[i] }} key={y} className={!year || year === y ? 'on' : ''} onClick={() => setYear(year === y ? null : y)}><i />{y}</button>)}
         </div>
         <ul className="d-edu">
           {edu.filter(e => !year || e[2] === year).map(([t, s, y]) => <li key={t}><span>{t}</span><span>{s}</span><span>{y}</span></li>)}
@@ -233,7 +252,7 @@ export default function Home() {
 
       <section className="d-col">
         <div className="d-promo">
-          <Grainient colors={['#2A0F2E', '#7A1E3A', '#C2552B', '#3B1650']} grainAmount={0.08} className="d-promo-bg" />
+          <Grainient colors={['#7B5CFF', '#FF7AC6', '#FF7A59', '#FFC93C']} grainAmount={0.08} className="d-promo-bg" />
           <div className="d-promo-in">
             <h2>Design sense with an engineer’s rigour</h2>
             <p>I’ve worked with a startup, a mining company and a research lab to ship things people use.</p>
@@ -245,8 +264,8 @@ export default function Home() {
       <section className="d-col" id="articles">
         <Head title="Articles">Where I share ideas, notes and lessons on design, AI, research and building products.</Head>
         <div className="d-shell soft">
-          {posts.map(([t, d, ic]) => (
-            <a key={t} className="d-post" href="#lab"><span className="d-post-ico"><I icon={ic} size={17} /></span><span>{t}</span><small>{d}</small></a>
+          {posts.map(([t, d, ic], i) => (
+            <a style={{ '--c': PAL[i + 1] }} key={t} className="d-post" href="#lab"><span className="d-post-ico"><I icon={ic} size={17} /></span><span>{t}</span><small>{d}</small></a>
           ))}
           <a className="d-shell-link" href="#lab">View all <Arrow size={13} /></a>
         </div>
