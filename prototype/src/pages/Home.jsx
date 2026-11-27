@@ -8,7 +8,7 @@ import {
 import Grainient from '../rb/Grainient.jsx';
 import BizCard from '../components/BizCard.jsx';
 import Folder from '../rb/Folder.jsx';
-import MagicBento from '../rb/MagicBento.jsx';
+import FlowingMenu from '../rb/FlowingMenu.jsx';
 import { ph } from '../data.js';
 import './home.css';
 
@@ -51,6 +51,17 @@ const skills = [
 ];
 
 const SHORT = ['Apps', 'UI/UX', 'Full-stack', 'AI & LLMs', 'Data & ML', 'Research', 'Backend', 'Delivery'];
+
+const TAGS = [
+  'React Native ✦ Next.js ✦ App Store ✦ Prototypes ✦',
+  'Figma ✦ User flows ✦ Design systems ✦ Usability ✦',
+  'TypeScript ✦ React ✦ Node ✦ Postgres ✦ APIs ✦',
+  'LLMs ✦ RAG ✦ Agents ✦ Automations ✦ Evals ✦',
+  'Python ✦ PyTorch ✦ Pipelines ✦ Dashboards ✦',
+  'HPC ✦ Simulation ✦ Experiments ✦ Climate data ✦',
+  'Auth ✦ Payments ✦ Data models ✦ Supabase ✦',
+  'Scoping ✦ Planning ✦ Roadmaps ✦ Weekly updates ✦'
+];
 
 const steps = [
   ['Discovery', 'Goals, ideas and scope are checked so we agree on what success looks like.'],
@@ -172,10 +183,11 @@ export default function Home() {
 
       <section className="d-col xwide" id="skills">
         <Head title="Skill Set">Generalist across design, code and data</Head>
-        <div className="f-bento">
-          <MagicBento
-            items={skills.map(([ic, t, d], i) => ({ icon: <I icon={ic} size={20} />, label: SHORT[i], title: t, description: d, colSpan: i === 0 || i === 3 ? 2 : 1, rowSpan: i === 0 ? 2 : 1 }))}
-            columns={4} rowHeight={176} gap={10} radius={28} theme="light" glowColor="#FFFFFF" textAutoHide={false} enableStars={false} enableTilt clickEffect />
+        <div className="f-flow">
+          <FlowingMenu
+            items={skills.map(([, t], i) => ({ text: t, marquee: TAGS[i], meta: SHORT[i] }))}
+            textColor="#FFFFFF" bgColor="#14141F" marqueeBgColor="#FFC93C" marqueeTextColor="#14141F"
+            borderColor="rgba(255,255,255,.12)" align="left" showIndex speed={70} ariaLabel="Skills" />
         </div>
       </section>
 
