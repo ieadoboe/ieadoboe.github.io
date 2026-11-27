@@ -13,6 +13,7 @@ export const StaggeredMenu = ({
   displayItemNumbering = true,
   className,
   logo = null,
+  hamburger = false,
   menuButtonColor = '#fff',
   openMenuButtonColor = '#fff',
   accentColor = '#5227FF',
@@ -64,14 +65,14 @@ export const StaggeredMenu = ({
       if (preContainer) {
         gsap.set(preContainer, { xPercent: 0, opacity: 1 });
       }
-      gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0 });
-      gsap.set(plusV, { transformOrigin: '50% 50%', rotate: 90 });
+      gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0, y: hamburger ? -4 : 0 });
+      gsap.set(plusV, { transformOrigin: '50% 50%', rotate: hamburger ? 0 : 90, y: hamburger ? 4 : 0 });
       gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
       gsap.set(textInner, { yPercent: 0 });
       if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
     });
     return () => ctx.revert();
-  }, [menuButtonColor, position]);
+  }, [menuButtonColor, position, hamburger]);
 
   const buildOpenTimeline = useCallback(() => {
     const panel = panelRef.current;
@@ -238,12 +239,16 @@ export const StaggeredMenu = ({
     const icon = iconRef.current;
     if (!icon) return;
     spinTweenRef.current?.kill();
-    if (opening) {
+    if (hamburger) {
+      const o = { duration: opening ? 0.5 : 0.35, ease: 'power3.inOut', overwrite: 'auto' };
+      gsap.to(plusHRef.current, { ...o, rotate: opening ? 45 : 0, y: opening ? 0 : -4 });
+      gsap.to(plusVRef.current, { ...o, rotate: opening ? -45 : 0, y: opening ? 0 : 4 });
+    } else if (opening) {
       spinTweenRef.current = gsap.to(icon, { rotate: 225, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
     } else {
       spinTweenRef.current = gsap.to(icon, { rotate: 0, duration: 0.35, ease: 'power3.inOut', overwrite: 'auto' });
     }
-  }, []);
+  }, [hamburger]);
 
   const animateColor = useCallback(
     opening => {

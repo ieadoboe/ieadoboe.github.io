@@ -95,7 +95,7 @@ const menuItems = [['Home', null], ['Projects', 'projects'], ['Skills', 'skills'
 const menuSocials = [['GitHub', 'https://github.com/ieadoboe'], ['LinkedIn', 'https://www.linkedin.com/in/isaacedemadoboe']].map(([label, link]) => ({ label, link }));
 
 const Nav = () => (
-  <StaggeredMenu isFixed className="f-menu" position="right" items={menuItems} socialItems={menuSocials}
+  <StaggeredMenu isFixed hamburger className="f-menu" position="right" items={menuItems} socialItems={menuSocials}
     logo={<a href="#" className="f-logo" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>ISAACADOBOE</a>}
     colors={['#FFC93C', '#FF7A59', '#7B5CFF']} accentColor="#7B5CFF" menuButtonColor="#14141F" openMenuButtonColor="#14141F" changeMenuColorOnOpen />
 );
