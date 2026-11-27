@@ -34,7 +34,7 @@ const work = [
   ['AI tooling', 'AI code completion', '[One-line summary of the project.]', '[Year]', '#FFC93C', '#work', [['Demo', '[GIF]'], ['Model', '[Details]'], ['Results', '[Chart]']]]
 ];
 const useFolderSize = () => {
-  const calc = () => { const w = window.innerWidth; return w < 700 ? Math.min(2.35, (w - 32) / 224) : Math.min(1.85, ((Math.min(w, 892) - 60) / 2) / 224); };
+  const calc = () => { const w = window.innerWidth; return w < 700 ? Math.min(1.75, (w - 32) / 224 * 0.8) : Math.min(1.4, ((Math.min(w, 892) - 60) / 2) / 224 * 0.8); };
   const [s, set] = useState(calc);
   useEffect(() => { const on = () => set(calc()); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on); }, []);
   return s;

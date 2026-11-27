@@ -228,10 +228,10 @@
 .f-work{display:flex;flex-direction:column;align-items:center;gap:56px;padding-top:40px}
 .f-folder{display:flex;justify-content:center;width:100%}
 .f-cover{position:absolute;inset:0;padding:calc(16px * var(--folder-scale)) calc(16px * var(--folder-scale));display:flex;flex-direction:column;align-items:flex-start;gap:calc(4px * var(--folder-scale));color:#fff;text-align:left;pointer-events:none}
-.f-tag{font-size:calc(5.4px * var(--folder-scale));font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.25);padding:calc(2px * var(--folder-scale)) calc(6px * var(--folder-scale));border-radius:99px}
+.f-tag{font-size:max(10px,calc(5.4px * var(--folder-scale)));font-weight:700;text-transform:uppercase;letter-spacing:.08em;background:rgba(255,255,255,.25);padding:calc(2px * var(--folder-scale)) calc(6px * var(--folder-scale));border-radius:99px}
 .f-cover strong{font-size:calc(15px * var(--folder-scale));font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:calc(2px * var(--folder-scale))}
-.f-cover p{font-size:calc(6.4px * var(--folder-scale));font-weight:500;line-height:1.3;opacity:.92;max-width:88%}
-.f-open{margin-top:auto;display:inline-flex;align-items:center;gap:4px;font-size:calc(5.4px * var(--folder-scale));font-weight:700;opacity:.9}
+.f-cover p{font-size:max(12px,calc(6.4px * var(--folder-scale)));font-weight:500;line-height:1.3;opacity:.92;max-width:88%}
+.f-open{margin-top:auto;display:inline-flex;align-items:center;gap:4px;font-size:max(11px,calc(5.4px * var(--folder-scale)));font-weight:700;opacity:.9}
 .fun .d-skills button{font-weight:600}
 .fun .d-skills button>svg:first-child{width:34px;height:34px;padding:8px;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,#fff);color:var(--c)}
 .fun .d-skills p{padding-left:46px}
