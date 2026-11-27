@@ -304,3 +304,5 @@
 .f-flow .flowing-menu__item:nth-child(8) .flowing-menu__band{background-color:#FF7A59!important}
 .f-flow{height:680px}@media (max-width:600px){.f-flow{height:520px;border-radius:24px}}
 @media (max-width:600px){.f-flow .flowing-menu__end{display:none}.f-flow .flowing-menu__label-text{font-size:19px!important;white-space:nowrap}.f-flow .flowing-menu__part-text{font-size:20px!important}}
+@media (min-width:700px){.f-work{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:64px;align-items:start}}
+@media (min-width:700px){.f-folder:last-child:nth-child(odd){grid-column:1/-1}}

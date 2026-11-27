@@ -33,7 +33,7 @@ const work = [
   ['AI tooling', 'AI code completion', '[One-line summary of the project.]', '[Year]', '#FFC93C', '#work', [['Demo', '[GIF]'], ['Model', '[Details]'], ['Results', '[Chart]']]]
 ];
 const useFolderSize = () => {
-  const calc = () => Math.min(2.35, (Math.min(window.innerWidth, 582) - 32) / 224);
+  const calc = () => { const w = window.innerWidth; return w < 700 ? Math.min(2.35, (w - 32) / 224) : Math.min(1.85, ((Math.min(w, 892) - 60) / 2) / 224); };
   const [s, set] = useState(calc);
   useEffect(() => { const on = () => set(calc()); window.addEventListener('resize', on); return () => window.removeEventListener('resize', on); }, []);
   return s;
@@ -151,7 +151,7 @@ export default function Home() {
         <div>{orgs.map(([o, c]) => <span key={o} style={{ '--c': c }}>{o}</span>)}</div>
       </section>
 
-      <section className="d-col" id="projects">
+      <section className="d-col xwide" id="projects">
         <Head title="My work">A few selected works. More projects on <a href="https://github.com/ieadoboe">GitHub</a></Head>
         <div className="f-work">
           {work.map(([tag, t, d, yr, color, href, docs]) => (
