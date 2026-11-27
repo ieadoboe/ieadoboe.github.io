@@ -6,9 +6,8 @@ import {
   Cursor01Icon, Github01Icon, Linkedin01Icon, NewTwitterIcon, Add01Icon, Notebook01Icon, Calendar03Icon
 } from '@hugeicons/core-free-icons';
 import Grainient from '../rb/Grainient.jsx';
-import Lanyard from '../rb/Lanyard.jsx';
+import BizCard from '../components/BizCard.jsx';
 import Folder from '../rb/Folder.jsx';
-import { makeFunBadge, makeFunStrap } from '../components/badge.js';
 import { ph } from '../data.js';
 import './home.css';
 
@@ -115,9 +114,7 @@ export default function Home() {
   const [year, setYear] = useState(null);
   const [q, setQ] = useState(0);
   const [sent, setSent] = useState(false);
-  const [badge, setBadge] = useState(null);
   const fsize = useFolderSize();
-  useEffect(() => { document.fonts.ready.then(() => setBadge({ front: makeFunBadge(), strap: makeFunStrap() })); }, []);
   useEffect(() => { const t = setInterval(() => setQ(v => (v + 1) % quotes.length), 6000); return () => clearInterval(t); }, []);
   const years = [...new Set(edu.map(e => e[2]))].sort().reverse();
 
@@ -126,9 +123,7 @@ export default function Home() {
       <Nav />
 
       <section className="f-hero">
-        <div className="f-lanyard">
-          {badge && <Lanyard frontImage={badge.front} backImage={badge.front} strapImage={badge.strap} strapColor="#FFC93C" finish="glossy" size={0.62} anchor="center" />}
-        </div>
+        <div className="f-card"><BizCard /></div>
         <div className="d-col f-intro">
           <p className="f-pill"><i /> Available worldwide · taking projects for 2027</p>
           <h1>I design and build web & mobile products <mark>with AI built in.</mark></h1>

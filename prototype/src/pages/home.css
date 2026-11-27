@@ -214,7 +214,7 @@
 .fun .d-head h2{font-size:52px}
 .fun .d-head p,.fun .d-muted{font-weight:500}
 .f-hero{position:relative;padding-bottom:20px}
-.f-lanyard{height:min(560px,64vh);width:100%}
+.f-card{padding:0 16px}
 .f-intro{margin-top:0;text-align:center;display:flex;flex-direction:column;align-items:center}
 .f-pill{display:inline-flex;align-items:center;gap:8px;background:#F2FBF7;color:#06422F;border:1px solid #CBEFE0;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;margin-bottom:24px!important}
 .f-pill i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(61,214,163,.2)}
@@ -263,5 +263,5 @@
 .fun .d-form button{background:var(--ink);font-weight:600}
 .fun .d-green{color:#0F9D6A!important;font-weight:700}
 .fun .d-nav a.on{background:var(--sun)}
-@media (max-width:600px){.f-intro h1{font-size:38px}.fun .d-head h2{font-size:40px}.f-lanyard{height:440px}}
+@media (max-width:600px){.f-intro h1{font-size:38px}.fun .d-head h2{font-size:40px}}
 .f-cover.ink{color:#3A2A00}.f-cover.ink .f-tag{background:rgba(0,0,0,.08)}
