@@ -55,7 +55,7 @@ export default function Home() {
           </div>
           <div className="hero-lanyard">
             {badge && (
-              <Lanyard frontImage={badge.front} backImage={badge.front} strapImage={badge.strap} strapColor="#2340C8" finish="glossy" size={0.7} anchor="center" />
+              <Lanyard frontImage={badge.front} backImage={badge.front} strapImage={badge.strap} strapColor="#2340C8" finish="glossy" size={0.42} anchor={0.5} />
             )}
           </div>
         </div>
