@@ -8,7 +8,7 @@ import {
 import Grainient from '../rb/Grainient.jsx';
 import BizCard from '../components/BizCard.jsx';
 import Folder from '../rb/Folder.jsx';
-import GlassIcons from '../rb/GlassIcons.jsx';
+import MagicBento from '../rb/MagicBento.jsx';
 import { ph } from '../data.js';
 import './home.css';
 
@@ -51,7 +51,6 @@ const skills = [
 ];
 
 const SHORT = ['Apps', 'UI/UX', 'Full-stack', 'AI & LLMs', 'Data & ML', 'Research', 'Backend', 'Delivery'];
-const GCOL = ['blue', 'red', 'green', 'purple', 'orange', 'pink', 'teal', 'indigo'];
 
 const steps = [
   ['Discovery', 'Goals, ideas and scope are checked so we agree on what success looks like.'],
@@ -119,7 +118,6 @@ export default function Home() {
   const [q, setQ] = useState(0);
   const [sent, setSent] = useState(false);
   const fsize = useFolderSize();
-  const gsize = Math.round(Math.min(82, fsize * 33));
   useEffect(() => { const t = setInterval(() => setQ(v => (v + 1) % quotes.length), 6000); return () => clearInterval(t); }, []);
   const years = [...new Set(edu.map(e => e[2]))].sort().reverse();
 
@@ -172,16 +170,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="d-col narrow" id="skills">
+      <section className="d-col xwide" id="skills">
         <Head title="Skill Set">Generalist across design, code and data</Head>
-        <div className="f-glass">
-          <GlassIcons
-            items={skills.map(([ic, t], i) => ({ icon: <I icon={ic} size={Math.round(gsize * 0.42)} />, label: SHORT[i], color: GCOL[i], className: (open ?? 0) === i ? 'sel' : '', onClick: () => setOpen(i) }))}
-            columns={4} size={gsize} gap={gsize * 0.42} labels="always" theme="light" />
-        </div>
-        <div className="f-skill" style={{ '--c': PAL[(open ?? 0) % PAL.length] }} key={open ?? 0}>
-          <span className="f-skill-ico"><I icon={skills[open ?? 0][0]} size={20} /></span>
-          <div><strong>{skills[open ?? 0][1]}</strong><p>{skills[open ?? 0][2]}</p></div>
+        <div className="f-bento">
+          <MagicBento
+            items={skills.map(([ic, t, d], i) => ({ icon: <I icon={ic} size={20} />, label: SHORT[i], title: t, description: d, colSpan: i === 0 || i === 3 ? 2 : 1, rowSpan: i === 0 ? 2 : 1 }))}
+            columns={4} rowHeight={176} gap={10} radius={28} theme="light" glowColor="#FFFFFF" textAutoHide={false} enableStars={false} enableTilt clickEffect />
         </div>
       </section>
 

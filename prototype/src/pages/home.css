@@ -274,3 +274,19 @@
 .f-skill strong{font-size:18px;font-weight:800;letter-spacing:-.03em}
 .f-skill p{font-size:14px;line-height:1.45;color:var(--mute);margin-top:6px!important;font-weight:500}
 @media (max-width:420px){.d-nav a{padding:8px 9px}.d-nav a.on{padding:8px 12px}}
+.d-col.xwide{max-width:860px}
+.f-bento .magic-bento__card{border:0!important;color:#fff}
+.f-bento .magic-bento__cell:nth-child(1) .magic-bento__card{background:linear-gradient(150deg,#6FB8FF,#2F7BEA)}
+.f-bento .magic-bento__cell:nth-child(2) .magic-bento__card{background:#FF7A59}
+.f-bento .magic-bento__cell:nth-child(3) .magic-bento__card{background:#3DD6A3;color:#06331F}
+.f-bento .magic-bento__cell:nth-child(4) .magic-bento__card{background:linear-gradient(120deg,#7B5CFF,#B36BFF)}
+.f-bento .magic-bento__cell:nth-child(5) .magic-bento__card{background:#FFC93C;color:#3A2A00}
+.f-bento .magic-bento__cell:nth-child(6) .magic-bento__card{background:#FF7AC6}
+.f-bento .magic-bento__cell:nth-child(7) .magic-bento__card{background:#14141F}
+.f-bento .magic-bento__cell:nth-child(8) .magic-bento__card{background:#EAF0FF;color:#1B2A80}
+.f-bento .magic-bento__card *{color:inherit!important}
+.f-bento .magic-bento__icon{background:rgba(255,255,255,.22)!important;border-radius:12px}
+.f-bento .magic-bento__label{opacity:.8;font-weight:700}
+.f-bento .magic-bento__title{font-weight:800!important;letter-spacing:-.03em}
+.f-bento .magic-bento__description{opacity:.85;font-weight:500}
+.f-bento .magic-bento__cell:nth-child(1) .magic-bento__title{font-size:30px!important;line-height:1.05}
