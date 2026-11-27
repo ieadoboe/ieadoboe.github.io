@@ -130,7 +130,7 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: clamp(260px, 38vw, 420px);
+  width: clamp(320px, 44vw, 540px);
   height: 100%;
   background: white;
   backdrop-filter: blur(12px);
@@ -154,7 +154,7 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: clamp(260px, 38vw, 420px);
+  width: clamp(320px, 44vw, 540px);
   pointer-events: none;
   z-index: 5;
   opacity: 0;
@@ -329,22 +329,6 @@
   pointer-events: none;
   user-select: none;
   opacity: var(--sm-num-opacity, 0);
-}
-
-@media (max-width: 1024px) {
-  .staggered-menu-panel {
-    width: 100%;
-    left: 0;
-    right: 0;
-  }
-
-  .sm-prelayers {
-    width: 100%;
-  }
-
-  .staggered-menu-wrapper[data-open] .sm-logo-img {
-    filter: invert(100%);
-  }
 }
 
 @media (max-width: 640px) {
