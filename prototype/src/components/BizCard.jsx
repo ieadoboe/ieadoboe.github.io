@@ -6,25 +6,30 @@ const qr = Array.from({ length: 81 }, (_, i) => ((i * 37 + (i % 7) * 11) % 5 < 2
 export default function BizCard() {
   const ref = useRef(null);
   const [flip, setFlip] = useState(false);
+  const set = (k, v) => ref.current.style.setProperty(k, v);
   const move = e => {
     const r = ref.current.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    ref.current.style.setProperty('--rx', `${(0.5 - y) * 14}deg`);
-    ref.current.style.setProperty('--ry', `${(x - 0.5) * 18}deg`);
-    ref.current.style.setProperty('--mx', `${x * 100}%`);
-    ref.current.style.setProperty('--my', `${y * 100}%`);
+    set('--rx', `${(0.5 - y) * 8}deg`); set('--ry', `${(x - 0.5) * 10}deg`);
+    set('--mx', `${x * 100}%`); set('--my', `${y * 100}%`);
   };
-  const leave = () => { ref.current.style.setProperty('--rx', '0deg'); ref.current.style.setProperty('--ry', '0deg'); };
+  const leave = () => { set('--rx', '0deg'); set('--ry', '0deg'); };
+  const toggle = () => setFlip(f => !f);
   return (
     <div className="bc-wrap">
       <span className="bc-under one" /><span className="bc-under two" />
-      <button ref={ref} className={`bc${flip ? ' flipped' : ''}`} onPointerMove={move} onPointerLeave={leave} onClick={() => setFlip(!flip)} aria-label="Business card, click to flip">
+      <div ref={ref} className={`bc${flip ? ' flipped' : ''}`} role="button" tabIndex={0} aria-pressed={flip} aria-label="Business card, click to flip"
+        onPointerMove={move} onPointerLeave={leave} onClick={toggle} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle())}>
         <div className="bc-inner">
           <div className="bc-face bc-front">
-            <div className="bc-top"><span className="bc-mark">IA</span><span className="bc-loc">St. John’s, NL · Remote</span></div>
-            <div className="bc-name"><strong>Isaac Edem Adoboe</strong><span>Designer-minded full-stack developer</span></div>
-            <div className="bc-tags">{['Product design', 'Web & mobile', 'AI features'].map(t => <i key={t}>{t}</i>)}</div>
-            <span className="bc-hint">Tap to flip ↻</span>
+            <div className="bc-top">
+              <span className="bc-mark">IA</span>
+              <div className="bc-who"><strong>Isaac Edem Adoboe</strong><span>Designer-minded full-stack developer</span></div>
+              <span className="bc-loc">St. John’s, NL · Remote<em>Tap to flip ↻</em></span>
+            </div>
+            <p className="bc-pill"><i /> Available worldwide · taking projects for 2027</p>
+            <h1>I design and build web & mobile products <mark>with AI built in.</mark></h1>
+            <p className="bc-lede">I’ve designed and shipped three mobile apps and a web platform end to end, and built LLM-powered tools for a university research centre. Trained as a scientist, I bring a researcher’s habits to product work: test the assumptions, then measure what ships.</p>
             <span className="bc-stripe" />
           </div>
           <div className="bc-face bc-back">
@@ -39,7 +44,7 @@ export default function BizCard() {
           </div>
         </div>
         <span className="bc-shine" />
-      </button>
+      </div>
     </div>
   );
 }

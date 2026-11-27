@@ -139,9 +139,6 @@ export default function Home() {
       <section className="f-hero">
         <div className="f-card"><BizCard /></div>
         <div className="d-col f-intro">
-          <p className="f-pill"><i /> Available worldwide · taking projects for 2027</p>
-          <h1>I design and build web & mobile products <mark>with AI built in.</mark></h1>
-          <p className="d-muted">I’ve designed and shipped three mobile apps and a web platform end to end, and built LLM-powered tools for a university research centre. Trained as a scientist, I bring a researcher’s habits to product work: test the assumptions, then measure what ships.</p>
           <div className="d-cta">
             <a className="d-btn-dark" href="#" onClick={go('contact')}>Contact me <span><Arrow /></span></a>
             <a className="d-btn-light" href="#" onClick={go('projects')}>My work</a>
