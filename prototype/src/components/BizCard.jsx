@@ -17,7 +17,6 @@ export default function BizCard() {
   const toggle = () => setFlip(f => !f);
   return (
     <div className="bc-wrap">
-      <span className="bc-under one" /><span className="bc-under two" />
       <div ref={ref} className={`bc${flip ? ' flipped' : ''}`} role="button" tabIndex={0} aria-pressed={flip} aria-label="Business card, click to flip"
         onPointerMove={move} onPointerLeave={leave} onClick={toggle} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle())}>
         <div className="bc-inner">

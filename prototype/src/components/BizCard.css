@@ -1,10 +1,5 @@
 .bc-wrap{position:relative;width:min(680px,100%);margin:70px auto 44px;perspective:1600px;animation:bc-in .9s cubic-bezier(.2,.9,.25,1.15) both}
 @keyframes bc-in{from{opacity:0;transform:translateY(-60px) rotate(-6deg)}to{opacity:1;transform:none}}
-.bc-under{position:absolute;inset:0;border-radius:28px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.bc-under.one{background:#FFC93C;transform:rotate(-4deg) translate(-14px,10px)}
-.bc-under.two{background:#3DD6A3;transform:rotate(3deg) translate(16px,8px)}
-.bc-wrap:hover .bc-under.one{transform:rotate(-6deg) translate(-26px,14px)}
-.bc-wrap:hover .bc-under.two{transform:rotate(5deg) translate(28px,12px)}
 .bc{--rx:0deg;--ry:0deg;--mx:50%;--my:50%;position:relative;border-radius:28px;transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .25s ease-out;cursor:pointer;outline:none}
 .bc:focus-visible{box-shadow:0 0 0 3px #2340C8;border-radius:28px}
 .bc-inner{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.3,.4,1)}
