@@ -7,23 +7,23 @@
 .bc-face{grid-area:1/1;position:relative;border-radius:28px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -25px rgba(20,20,31,.45),0 0 0 1px rgba(20,20,31,.06);text-align:left}
 .bc-front{background:#fff;color:#14141F;padding:34px 42px 0;display:flex;flex-direction:column}
 .bc-top{display:flex;align-items:center;gap:14px}
-.bc-mark{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;background:conic-gradient(from 200deg,#FF7A59,#FF7AC6,#7B5CFF,#4AA8FF,#3DD6A3,#FFC93C,#FF7A59)}
+.bc-mark{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:600;font-size:20px;color:#fff;background:conic-gradient(from 200deg,#FF7A59,#FF7AC6,#7B5CFF,#4AA8FF,#3DD6A3,#FFC93C,#FF7A59)}
 .bc-who{display:flex;flex-direction:column;gap:3px;min-width:0}
-.bc-who strong{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.bc-who strong{font-size:18px;font-weight:600;letter-spacing:-.03em}
 .bc-who span{font-size:13px;font-weight:600;color:#6B6B80}
 .bc-loc{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:12px;font-weight:600;color:#6B6B80;text-align:right}
 .bc-loc em{font-style:normal;color:#A3A3B5;font-size:11px}
 .bc-pill{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;background:#F2FBF7;color:#06422F;border:1px solid #CBEFE0;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;margin:30px 0 18px!important}
 .bc-pill i{flex:none;width:8px;height:8px;border-radius:50%;background:#3DD6A3;box-shadow:0 0 0 4px rgba(61,214,163,.2)}
-.bc-front h1{margin-top:30px!important;text-wrap:balance;font-size:46px!important;line-height:1.02;font-weight:800;letter-spacing:-.045em;margin-bottom:18px!important}
+.bc-front h1{margin-top:30px!important;text-wrap:balance;font-size:46px!important;line-height:1.02;font-weight:600;letter-spacing:-.045em;margin-bottom:18px!important}
 .bc-front mark{background:linear-gradient(90deg,#FF7A59,#FF7AC6 45%,#7B5CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bc-lede{font-size:16px;line-height:1.45;color:#6B6B80;font-weight:500;margin:0!important}
 .bc-stripe{display:block;height:14px;margin:34px -42px 0;background:linear-gradient(90deg,#FF7A59 0 20%,#FFC93C 0 40%,#3DD6A3 0 60%,#4AA8FF 0 80%,#7B5CFF 0)}
 .bc-back{transform:rotateY(180deg);background:linear-gradient(135deg,#7B5CFF,#FF7AC6 60%,#FF7A59);color:#fff;padding:42px;display:flex;justify-content:space-between;align-items:center;gap:24px}
 .bc-rows{display:flex;flex-direction:column;gap:14px}
 .bc-rows p{margin:0;font-size:18px;font-weight:600;display:flex;flex-direction:column}
-.bc-rows b{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
-.bc-avail{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:700;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;width:max-content}
+.bc-rows b{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;opacity:.7}
+.bc-avail{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-size:12px;font-weight:500;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:99px;width:max-content}
 .bc-avail i{width:8px;height:8px;border-radius:50%;background:#3DD6A3;box-shadow:0 0 0 3px rgba(61,214,163,.35)}
 .bc-qr{flex:none;width:34%;aspect-ratio:1;display:grid;grid-template-columns:repeat(9,1fr);gap:2px;background:#fff;padding:10px;border-radius:16px}
 .bc-qr i{border-radius:1px}.bc-qr i.on{background:#14141F}
