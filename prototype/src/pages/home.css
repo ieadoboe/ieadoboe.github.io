@@ -290,7 +290,7 @@
 .f-bento .magic-bento__title{font-weight:800!important;letter-spacing:-.03em}
 .f-bento .magic-bento__description{opacity:.85;font-weight:500}
 .f-bento .magic-bento__cell:nth-child(1) .magic-bento__title{font-size:30px!important;line-height:1.05}
-.f-flow{border-radius:32px;overflow:hidden;background:#14141F;padding:10px 0}
+.f-flow{border-radius:32px;overflow:hidden;background:#14141F}
 .f-flow .flowing-menu{font-family:inherit}
 .f-flow .flowing-menu__label-text,.f-flow .flowing-menu__part-text{font-weight:800;letter-spacing:-.03em}
 .f-flow .flowing-menu__meta{font-weight:700}

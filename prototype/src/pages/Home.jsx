@@ -53,13 +53,13 @@ const skills = [
 const SHORT = ['Apps', 'UI/UX', 'Full-stack', 'AI & LLMs', 'Data & ML', 'Research', 'Backend', 'Delivery'];
 
 const TAGS = [
-  '✦ React Native ✦ Next.js ✦ App Store ✦ Prototypes ',
-  '✦ Figma ✦ User flows ✦ Design systems ✦ Usability ',
-  '✦ TypeScript ✦ React ✦ Node ✦ Postgres ✦ APIs ',
-  '✦ LLMs ✦ RAG ✦ Agents ✦ Automations ✦ Evals ',
-  '✦ Python ✦ PyTorch ✦ Pipelines ✦ Dashboards ',
-  '✦ HPC ✦ Simulation ✦ Experiments ✦ Climate data ',
-  '✦ Auth ✦ Payments ✦ Data models ✦ Supabase ',
+  '✦ React Native ✦ Next.js ✦ App Store ✦ Prototypes',
+  '✦ Figma ✦ User flows ✦ Design systems ✦ Usability',
+  '✦ TypeScript ✦ React ✦ Node ✦ Postgres ✦ APIs',
+  '✦ LLMs ✦ RAG ✦ Agents ✦ Automations ✦ Evals',
+  '✦ Python ✦ PyTorch ✦ Pipelines ✦ Dashboards',
+  '✦ HPC ✦ Simulation ✦ Experiments ✦ Climate data',
+  '✦ Auth ✦ Payments ✦ Data models ✦ Supabase',
   '✦ Scoping ✦ Planning ✦ Roadmaps ✦ Weekly updates '
 ];
 
