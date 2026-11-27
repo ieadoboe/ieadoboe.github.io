@@ -322,3 +322,5 @@
 @media (max-width:640px){.f-menu .staggered-menu-header{padding:14px 16px}.f-menu .sm-logo{height:48px;padding:0 20px}.d-page .f-menu .sm-toggle{width:48px;height:48px}}
 .fun{padding-top:56px}
 .f-menu .sm-icon-line{height:2.5px}
+.f-menu .sm-logo{transition:opacity .3s,transform .3s}
+.f-menu.logo-off .sm-logo{opacity:0;transform:translateY(-12px);pointer-events:none}

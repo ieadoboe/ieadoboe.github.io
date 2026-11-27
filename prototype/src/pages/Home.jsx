@@ -94,11 +94,21 @@ const menuItems = [['Home', null], ['Projects', 'projects'], ['Skills', 'skills'
   .map(([label, id]) => ({ label, link: '#', onClick: () => id ? document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) : window.scrollTo({ top: 0, behavior: 'smooth' }) }));
 const menuSocials = [['GitHub', 'https://github.com/ieadoboe'], ['LinkedIn', 'https://www.linkedin.com/in/isaacedemadoboe']].map(([label, link]) => ({ label, link }));
 
-const Nav = () => (
-  <StaggeredMenu isFixed hamburger className="f-menu" position="right" items={menuItems} socialItems={menuSocials}
+function Nav() {
+  const [hide, setHide] = useState(true);
+  useEffect(() => {
+    const el = document.querySelector('.bc-who');
+    if (!el) return setHide(false);
+    const io = new IntersectionObserver(([e]) => setHide(e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+  <StaggeredMenu isFixed hamburger className={`f-menu${hide ? ' logo-off' : ''}`} position="right" items={menuItems} socialItems={menuSocials}
     logo={<a href="#" className="f-logo" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>ISAACADOBOE</a>}
     colors={['#FFC93C', '#FF7A59', '#7B5CFF']} accentColor="#7B5CFF" menuButtonColor="#14141F" openMenuButtonColor="#14141F" changeMenuColorOnOpen />
 );
+}
 
 const Id = ({ small }) => (
   <div className={`d-id${small ? ' small' : ''}`}>
