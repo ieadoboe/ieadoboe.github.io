@@ -309,3 +309,12 @@
 .f-folder .folder-doc-title{color:#14141F!important;font-weight:800;letter-spacing:-.03em;overflow:visible;white-space:normal}
 .f-folder .folder-doc-text{color:#6B6B80!important;font-weight:500}
 .f-folder .folder-doc-block{background:linear-gradient(150deg,color-mix(in srgb,var(--folder-base) 55%,#fff),var(--folder-base))!important;opacity:.85}
+
+/* Staggered menu header */
+.f-menu .staggered-menu-header{padding:14px 24px;background:#14141F;pointer-events:auto;transition:background .3s}
+.f-menu[data-open] .staggered-menu-header{background:transparent}
+.f-logo{color:#fff!important;font-family:'Gilroy','Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px;letter-spacing:.04em;text-decoration:none;transition:color .3s}
+.f-menu[data-open] .f-logo{color:#14141F!important}
+.d-page .f-menu .sm-toggle{font-weight:600}
+.fun{padding-top:64px}
+@media (max-width:640px){.f-menu .staggered-menu-header{padding:12px 16px}.f-logo{font-size:17px}}

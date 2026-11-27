@@ -7,6 +7,7 @@ import {
 } from '@hugeicons/core-free-icons';
 import Grainient from '../rb/Grainient.jsx';
 import BizCard from '../components/BizCard.jsx';
+import { StaggeredMenu } from '../rb/StaggeredMenu';
 import Folder from '../rb/Folder.jsx';
 import FlowingMenu from '../rb/FlowingMenu.jsx';
 import { ph } from '../data.js';
@@ -89,24 +90,15 @@ const posts = [
   ['Building my portfolio site with Next.js, Tailwind and Velite in 3 weeks', 'Jan 11, 2025', SourceCodeIcon]
 ];
 
-function Nav() {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const on = () => setShow(window.scrollY > 380);
-    on();
-    window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
-  }, []);
-  return (
-    <nav className={`d-nav${show ? ' show' : ''}`}>
-      <a href="#" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-label="Home"><I icon={Home01Icon} size={15} /></a>
-      <a href="#" onClick={go('projects')}>Projects</a>
-      <a href="#" onClick={go('skills')}>Skill set</a>
-      <a href="#" onClick={go('articles')}>Articles</a>
-      <a href="#" onClick={go('contact')} className="on">Contact</a>
-    </nav>
-  );
-}
+const menuItems = [['Home', null], ['Projects', 'projects'], ['Skills', 'skills'], ['Articles', 'articles'], ['Contact', 'contact']]
+  .map(([label, id]) => ({ label, link: '#', onClick: () => id ? document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }) : window.scrollTo({ top: 0, behavior: 'smooth' }) }));
+const menuSocials = [['GitHub', 'https://github.com/ieadoboe'], ['LinkedIn', 'https://www.linkedin.com/in/isaacedemadoboe']].map(([label, link]) => ({ label, link }));
+
+const Nav = () => (
+  <StaggeredMenu isFixed className="f-menu" position="right" items={menuItems} socialItems={menuSocials}
+    logo={<a href="#" className="f-logo" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>ISAACADOBOE</a>}
+    colors={['#FFC93C', '#FF7A59', '#7B5CFF']} accentColor="#7B5CFF" menuButtonColor="#fff" openMenuButtonColor="#14141F" changeMenuColorOnOpen />
+);
 
 const Id = ({ small }) => (
   <div className={`d-id${small ? ' small' : ''}`}>
