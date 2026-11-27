@@ -324,3 +324,5 @@
 .f-menu .sm-icon-line{height:2.5px}
 .f-menu .sm-logo{transition:opacity .3s,transform .3s}
 .f-menu.logo-off .sm-logo{opacity:0;transform:translateY(-12px);pointer-events:none}
+/* Section headers match menu items */
+.fun .d-head h2,.fun .d-head h3,.fun .d-badge-in h2{font-size:clamp(34px,10vw,56px);font-weight:600!important;letter-spacing:-.035em!important;line-height:1;text-transform:uppercase;overflow-wrap:break-word}
