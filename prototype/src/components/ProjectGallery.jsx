@@ -1,37 +1,25 @@
-import { useEffect, useMemo } from 'react';
-import CircularGallery from '../rb/CircularGallery.jsx';
+import { useEffect, useState } from 'react';
 import './ProjectGallery.css';
-
-// Placeholder slide: a coloured PNG with a label. Swap for real screenshots later.
-const shot = (label, color, i) => {
-  const c = document.createElement('canvas');
-  c.width = 800; c.height = 1000;
-  const x = c.getContext('2d');
-  const g = x.createLinearGradient(0, 0, 800, 1000);
-  g.addColorStop(0, color); g.addColorStop(1, i % 2 ? '#14141F' : '#FFFFFF');
-  x.fillStyle = g; x.fillRect(0, 0, 800, 1000);
-  x.fillStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.arc(400, 440, 200, 0, Math.PI * 2); x.fill();
-  x.fillStyle = '#fff'; x.textAlign = 'center';
-  x.font = '800 54px "Gilroy", "Plus Jakarta Sans", sans-serif'; x.fillText(label, 400, 460);
-  x.font = '600 30px "Gilroy", "Plus Jakarta Sans", sans-serif'; x.fillText('[Screenshot]', 400, 520);
-  return c.toDataURL('image/png');
-};
 
 export default function ProjectGallery({ project, onClose }) {
   const { title, tag, color, docs, href } = project;
-  const items = useMemo(
-    () => [...docs, ['Overview', ''], ['Outcome', '']].map(([t, d], i) => ({ image: shot(t, color, i), text: t, description: d })),
-    [project]
-  );
+  const pages = [...docs, ['Overview', '[What the project is and who it’s for]'], ['Outcome', '[What shipped and what changed]']];
+  const [idx, setIdx] = useState(0);
+  const go = d => setIdx(i => Math.min(pages.length - 1, Math.max(0, i + d)));
   useEffect(() => {
-    const key = e => e.key === 'Escape' && onClose();
+    const key = e => {
+      if (e.key === 'Escape') onClose();
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
     window.addEventListener('keydown', key);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', key); document.body.style.overflow = prev; };
   }, [onClose]);
+
   return (
-    <div className="pg" role="dialog" aria-modal="true" aria-label={`${title} gallery`} style={{ '--c': color }}>
+    <div className="pg" role="dialog" aria-modal="true" aria-label={`${title} gallery`} style={{ '--c': color }} onClick={e => e.target === e.currentTarget && onClose()}>
       <div className="pg-bar">
         <div><span className="pg-tag">{tag}</span><h3>{title}</h3></div>
         <div className="pg-actions">
@@ -39,10 +27,33 @@ export default function ProjectGallery({ project, onClose }) {
           <button className="pg-close" onClick={onClose} aria-label="Close gallery">✕</button>
         </div>
       </div>
+
       <div className="pg-stage">
-        <CircularGallery items={items} bend={2.4} textColor="#ffffff" borderRadius={0.06} font='800 28px "Plus Jakarta Sans"' scrollEase={0.06} />
+        {pages.map(([t, d], i) => {
+          const o = i - idx;
+          return (
+            <article
+              key={t}
+              className={`pg-page${o === 0 ? ' on' : ''}`}
+              style={{ '--o': o, '--a': Math.abs(o), zIndex: 10 - Math.abs(o) }}
+              aria-hidden={o !== 0}
+              onClick={() => o !== 0 && setIdx(i)}
+            >
+              <span className="pg-num">{String(i + 1).padStart(2, '0')} / {String(pages.length).padStart(2, '0')}</span>
+              <h4>{t}</h4>
+              <p>{d}</p>
+              <div className="pg-shot">[Screenshot]</div>
+              <i /><i /><i className="short" />
+            </article>
+          );
+        })}
+        <button className="pg-arrow prev" onClick={() => go(-1)} disabled={idx === 0} aria-label="Previous section">←</button>
+        <button className="pg-arrow next" onClick={() => go(1)} disabled={idx === pages.length - 1} aria-label="Next section">→</button>
       </div>
-      <p className="pg-hint">Drag or scroll to browse · click a slide to open it · Esc to close</p>
+
+      <div className="pg-dots">
+        {pages.map(([t], i) => <button key={t} className={i === idx ? 'on' : ''} onClick={() => setIdx(i)} aria-label={t} />)}
+      </div>
     </div>
   );
 }
